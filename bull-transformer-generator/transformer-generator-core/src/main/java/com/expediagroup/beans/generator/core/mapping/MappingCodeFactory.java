@@ -16,15 +16,11 @@
 package com.expediagroup.beans.generator.core.mapping;
 
 import static com.expediagroup.transformer.validator.Validator.notNull;
-
 import static lombok.AccessLevel.PRIVATE;
-
 import org.apache.commons.lang3.NotImplementedException;
-
 import com.expediagroup.transformer.constant.ClassType;
 import com.expediagroup.transformer.utils.ClassUtils;
 import com.squareup.javapoet.CodeBlock;
-
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -32,6 +28,7 @@ import lombok.RequiredArgsConstructor;
  */
 @RequiredArgsConstructor(access = PRIVATE)
 public final class MappingCodeFactory {
+
     /**
      * An instance of ClassUtils.
      */
@@ -42,7 +39,7 @@ public final class MappingCodeFactory {
      * @return a MappingCode instance
      */
     public static MappingCodeFactory newInstance() {
-        return newInstance(new ClassUtils());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -51,7 +48,7 @@ public final class MappingCodeFactory {
      * @return a MappingCode instance
      */
     public static MappingCodeFactory newInstance(final ClassUtils classUtils) {
-        return new MappingCodeFactory(classUtils);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,21 +60,6 @@ public final class MappingCodeFactory {
      * @return the mapping code from source to destination
      */
     public MappingCode of(final Class<?> source, final Class<?> destination) {
-        notNull(source, "source type can't be null");
-        notNull(destination, "destination type can't be null");
-        ClassType classType = classUtils.getClassType(destination);
-        switch (classType) {
-            case MUTABLE:
-                return new JavaBeanCode(source, destination, classUtils);
-            case IMMUTABLE:
-                throw new NotImplementedException("Transformation code for type IMMUTABLE is not supported");
-            case MIXED:
-                throw new NotImplementedException("Transformation code for type MIXED is not supported");
-            default:
-                throw new AssertionError("Unable to determine MappingCode implementation: "
-                        + "destination class type '" + classType + "' is unsupported. "
-                        + "Please modify this method to handle the case or check the implementation of "
-                        + "com.expediagroup.transformer.utils.ClassUtils.getClassType");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

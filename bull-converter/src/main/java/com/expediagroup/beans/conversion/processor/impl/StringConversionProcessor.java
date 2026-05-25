@@ -18,19 +18,19 @@ package com.expediagroup.beans.conversion.processor.impl;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
 /**
  * Provides all method for converting any primitive type to a {@link String}.
  */
 public final class StringConversionProcessor implements ConversionProcessor<String> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, String> convertByte() {
-        return Object::toString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +38,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<byte[], String> convertByteArray() {
-        return String::new;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +46,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<Short, String> convertShort() {
-        return Object::toString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +54,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<Integer, String> convertInteger() {
-        return String::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +62,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<Long, String> convertLong() {
-        return String::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +70,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<Float, String> convertFloat() {
-        return String::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +78,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<Double, String> convertDouble() {
-        return String::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +86,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<Character, String> convertCharacter() {
-        return String::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +94,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<Boolean, String> convertBoolean() {
-        return String::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +102,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<String, String> convertString() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,7 +110,7 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<BigInteger, String> convertBigInteger() {
-        return BigInteger::toString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,6 +118,6 @@ public final class StringConversionProcessor implements ConversionProcessor<Stri
      */
     @Override
     public Function<BigDecimal, String> convertBigDecimal() {
-        return BigDecimal::toPlainString;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

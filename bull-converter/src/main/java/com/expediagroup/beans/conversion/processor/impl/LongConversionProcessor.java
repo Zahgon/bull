@@ -18,12 +18,10 @@ package com.expediagroup.beans.conversion.processor.impl;
 import static java.lang.Boolean.TRUE;
 import static java.lang.Character.getNumericValue;
 import static java.nio.ByteBuffer.wrap;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.BufferUnderflowException;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.error.TypeConversionException;
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
@@ -31,12 +29,13 @@ import com.expediagroup.beans.conversion.processor.ConversionProcessor;
  * Provides all method for converting any primitive type to a {@link Long}.
  */
 public final class LongConversionProcessor implements ConversionProcessor<Long> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, Long> convertByte() {
-        return Byte::longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,13 +43,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<byte[], Long> convertByteArray() {
-        return val -> {
-            try {
-                return wrap(val).getLong();
-            } catch (BufferUnderflowException e) {
-                throw new TypeConversionException("Not enough byte to represents a Long. At least 8 bytes are required.");
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +51,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<Short, Long> convertShort() {
-        return Short::longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +59,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<Integer, Long> convertInteger() {
-        return Integer::longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +67,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<Long, Long> convertLong() {
-        return Long::longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +75,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<Float, Long> convertFloat() {
-        return Float::longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +83,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<Double, Long> convertDouble() {
-        return Double::longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +91,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<Character, Long> convertCharacter() {
-        return val -> (long) getNumericValue(val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +99,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<Boolean, Long> convertBoolean() {
-        return val -> TRUE.equals(val) ? (long) 1 : (long) 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +107,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<String, Long> convertString() {
-        return Long::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +115,7 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<BigInteger, Long> convertBigInteger() {
-        return BigInteger::longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,6 +123,6 @@ public final class LongConversionProcessor implements ConversionProcessor<Long> 
      */
     @Override
     public Function<BigDecimal, Long> convertBigDecimal() {
-        return BigDecimal::longValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

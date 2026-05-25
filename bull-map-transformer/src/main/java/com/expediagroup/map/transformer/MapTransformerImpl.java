@@ -17,13 +17,10 @@ package com.expediagroup.map.transformer;
 
 import static java.util.Objects.nonNull;
 import static java.util.stream.Collectors.toMap;
-
 import static com.expediagroup.beans.populator.PopulatorFactory.getPopulator;
 import static com.expediagroup.transformer.validator.Validator.notNull;
-
 import java.util.HashMap;
 import java.util.Map;
-
 import com.expediagroup.beans.transformer.BeanTransformer;
 import com.expediagroup.transformer.error.InvalidFunctionException;
 import com.expediagroup.transformer.model.FieldTransformer;
@@ -32,25 +29,14 @@ import com.expediagroup.transformer.model.FieldTransformer;
  * Utility methods for populating {@link java.util.Map} elements via reflection.
  */
 public class MapTransformerImpl extends AbstractMapTransformer {
+
     /**
      * {@inheritDoc}
      */
     @Override
     @SuppressWarnings("unchecked")
     public <T, K> Map<T, K> transform(final Map<T, K> sourceMap, final BeanTransformer beanTransformer) {
-        validateParameters(sourceMap, beanTransformer);
-        Map<?, FieldTransformer> keyFieldsTransformers = settings.getKeyFieldsTransformers();
-        Map<T, K> res;
-        if (settings.getFieldsNameMapping().isEmpty() && keyFieldsTransformers.isEmpty()) {
-            res = new HashMap<>(sourceMap);
-        } else {
-            res = (Map<T, K>) sourceMap.entrySet().stream()
-                    .collect(toMap(
-                            e -> getTransformedObject(keyFieldsTransformers.get(e.getKey()), e.getKey()),
-                            e -> getTransformedObject(settings.getFieldsTransformers().get(e.getKey()), getMapValue(e, sourceMap))
-                    ));
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,13 +45,7 @@ public class MapTransformerImpl extends AbstractMapTransformer {
     @Override
     @SuppressWarnings("unchecked")
     public <T, K, R, V> Map<R, V> transform(final Map<T, K> sourceMap, final BeanTransformer beanTransformer, final Class<R> targetKeyType, final Class<V> targetElemType) {
-        validateParameters(sourceMap, beanTransformer);
-        Map<?, FieldTransformer> keyFieldsTransformers = settings.getKeyFieldsTransformers();
-        return (Map<R, V>) sourceMap.entrySet().stream()
-                    .collect(toMap(
-                            e -> getTransformedObject(keyFieldsTransformers.get(e.getKey()), e.getKey(), beanTransformer, targetKeyType),
-                            e -> getTransformedObject(settings.getFieldsTransformers().get(e.getKey()), getMapValue(e, sourceMap), beanTransformer, targetElemType)
-                    ));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,15 +84,12 @@ public class MapTransformerImpl extends AbstractMapTransformer {
      * @return the transformed value
      */
     @SuppressWarnings("unchecked")
-    private <K> K getTransformedObject(final FieldTransformer<Object, Object> fieldTransformer, final Object value,
-        final BeanTransformer beanTransformer, final Class<K> targetClass) {
+    private <K> K getTransformedObject(final FieldTransformer<Object, Object> fieldTransformer, final Object value, final BeanTransformer beanTransformer, final Class<K> targetClass) {
         K newValue;
         if (Map.class.isAssignableFrom(value.getClass())) {
             newValue = (K) transform((Map) value, beanTransformer);
         } else {
-            newValue = (K) getPopulator(targetClass, value.getClass(), beanTransformer)
-                .map(populator -> populator.transform(value, targetClass))
-                .orElseGet(() -> beanTransformer.transform(value, targetClass));
+            newValue = (K) getPopulator(targetClass, value.getClass(), beanTransformer).map(populator -> populator.transform(value, targetClass)).orElseGet(() -> beanTransformer.transform(value, targetClass));
         }
         return (K) getTransformedObject(fieldTransformer, newValue);
     }

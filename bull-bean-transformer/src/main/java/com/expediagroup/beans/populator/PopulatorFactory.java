@@ -17,15 +17,11 @@ package com.expediagroup.beans.populator;
 
 import static java.util.Optional.empty;
 import static java.util.Optional.of;
-
 import static lombok.AccessLevel.PRIVATE;
-
 import java.util.Collection;
 import java.util.Map;
 import java.util.Optional;
-
 import com.expediagroup.beans.transformer.BeanTransformer;
-
 import lombok.NoArgsConstructor;
 
 /**
@@ -33,6 +29,7 @@ import lombok.NoArgsConstructor;
  */
 @NoArgsConstructor(access = PRIVATE)
 public final class PopulatorFactory {
+
     /**
      * Creates an instance of the populator object based on the given class.
      * @param <O> the generic type of the contained object in the destination object
@@ -43,16 +40,6 @@ public final class PopulatorFactory {
      * @return the populator instance
      */
     public static <O, T> Optional<Populator> getPopulator(final Class<O> destObjectClass, final Class<T> sourceObjectClass, final BeanTransformer transformer) {
-        Optional<Populator> populator = empty();
-        if (destObjectClass.isArray()) {
-            populator = of(new ArrayPopulator(transformer));
-        } else if (Collection.class.isAssignableFrom(destObjectClass)) {
-            populator = of(new CollectionPopulator(transformer));
-        } else if (Map.class.isAssignableFrom(destObjectClass)) {
-            populator = of(new MapPopulator(transformer));
-        } else if (Optional.class == sourceObjectClass || Optional.class == destObjectClass) {
-            populator = of(new OptionalPopulator(transformer));
-        }
-        return populator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

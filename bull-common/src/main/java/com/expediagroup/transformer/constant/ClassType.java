@@ -19,6 +19,7 @@ package com.expediagroup.transformer.constant;
  * Class type definition.
  */
 public enum ClassType {
+
     /**
      * The class is mutable.
      */
@@ -38,6 +39,6 @@ public enum ClassType {
      * @return true if this is equals to the given class type
      */
     public boolean is(final ClassType classType) {
-        return this == classType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,14 +17,12 @@ package com.expediagroup.transformer;
 
 import static com.expediagroup.transformer.cache.CacheManagerFactory.getCacheManager;
 import static com.expediagroup.transformer.validator.Validator.notNull;
-
 import com.expediagroup.transformer.cache.CacheManager;
 import com.expediagroup.transformer.model.FieldMapping;
 import com.expediagroup.transformer.model.FieldTransformer;
 import com.expediagroup.transformer.model.TransformerSettings;
 import com.expediagroup.transformer.utils.ClassUtils;
 import com.expediagroup.transformer.utils.ReflectionUtils;
-
 import lombok.Getter;
 
 /**
@@ -35,6 +33,7 @@ import lombok.Getter;
  * @param <P> the {@link FieldMapping} and {@link FieldTransformer} key class type.
  */
 public abstract class AbstractTransformer<T extends Transformer, P, S extends TransformerSettings<P>> implements Transformer<T> {
+
     /**
      * Reflection utils instance {@link ReflectionUtils}.
      */
@@ -80,30 +79,18 @@ public abstract class AbstractTransformer<T extends Transformer, P, S extends Tr
      * {@inheritDoc}
      */
     @Override
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     public final T withFieldMapping(final FieldMapping... fieldMapping) {
-        var fieldsNameMapping = settings.getFieldsNameMapping();
-        for (FieldMapping<P, P> mapping : fieldMapping) {
-            for (P destField : mapping.getDestFieldName()) {
-                fieldsNameMapping.put(destField, mapping.getSourceFieldName());
-            }
-        }
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     public final T withFieldTransformer(final FieldTransformer... fieldTransformer) {
-        var fieldsTransformers = settings.getFieldsTransformers();
-        for (var transformer : fieldTransformer) {
-            for (var destFieldName : transformer.getDestFieldName()) {
-                fieldsTransformers.put((P) destFieldName, transformer);
-            }
-        }
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,8 +99,7 @@ public abstract class AbstractTransformer<T extends Transformer, P, S extends Tr
     @Override
     @SuppressWarnings("SuspiciousMethodCalls")
     public final void removeFieldMapping(final String destFieldName) {
-        notNull(destFieldName, "The field name for which the mapping has to be removed cannot be null!");
-        settings.getFieldsNameMapping().remove(destFieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +107,7 @@ public abstract class AbstractTransformer<T extends Transformer, P, S extends Tr
      */
     @Override
     public final void resetFieldsMapping() {
-        settings.getFieldsNameMapping().clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,9 +116,7 @@ public abstract class AbstractTransformer<T extends Transformer, P, S extends Tr
     @Override
     @SuppressWarnings("SuspiciousMethodCalls")
     public final void removeFieldTransformer(final String destFieldName) {
-        notNull(destFieldName, "The field name for which the transformer function has to be removed cannot be null!");
-        settings.getFieldsTransformers().remove(destFieldName);
-        cacheManager.removeMatchingKeys(transformerFunctionRegex + destFieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -140,8 +124,7 @@ public abstract class AbstractTransformer<T extends Transformer, P, S extends Tr
      */
     @Override
     public final void resetFieldsTransformer() {
-        settings.getFieldsTransformers().clear();
-        cacheManager.removeMatchingKeys(transformerFunctionRegex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,6 +133,6 @@ public abstract class AbstractTransformer<T extends Transformer, P, S extends Tr
     @Override
     @SuppressWarnings("unchecked")
     public final void reset() {
-        settings = (S) new TransformerSettings<>();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

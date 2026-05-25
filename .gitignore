@@ -156,3 +156,7 @@ Desktop.ini
 
 # Recycle Bin used on file shares
 $RECYCLE.BIN/
+
+.aider*
+.commit0_scripts/
+.github/workflows/

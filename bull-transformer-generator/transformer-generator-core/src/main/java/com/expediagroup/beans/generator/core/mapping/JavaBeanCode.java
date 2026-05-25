@@ -19,7 +19,6 @@ import java.lang.reflect.Method;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
-
 import com.expediagroup.transformer.utils.ClassUtils;
 import com.squareup.javapoet.CodeBlock;
 
@@ -29,6 +28,7 @@ import com.squareup.javapoet.CodeBlock;
  * The initialization code uses the available destination setters to map the source getters.
  */
 class JavaBeanCode extends MappingCode {
+
     /**
      * The source type.
      */
@@ -56,7 +56,7 @@ class JavaBeanCode extends MappingCode {
      */
     @Override
     protected CodeBlock creation() {
-        return CodeBlock.of("$T destination = new $T()", destination, destination);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,15 +64,7 @@ class JavaBeanCode extends MappingCode {
      */
     @Override
     protected CodeBlock initialization() {
-        final CodeBlock.Builder builder = CodeBlock.builder();
-        final ClassUtils classUtils = getClassUtils();
-        final List<Method> setters = classUtils.getSetterMethods(destination);
-        for (Method getter : classUtils.getGetterMethods(source)) {
-            findCorrespondingSetter(getter, setters)
-                    .ifPresent(setter ->
-                            builder.addStatement("destination.$N(source.$N())", setter.getName(), getter.getName()));
-        }
-        return builder.build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,9 +75,6 @@ class JavaBeanCode extends MappingCode {
      */
     private Optional<Method> findCorrespondingSetter(final Method getter, final Collection<Method> setters) {
         final BeanProperty property = new BeanProperty(getter);
-        return setters.stream()
-                .filter(s -> new BeanProperty(s).equals(property))
-                .findFirst();
+        return setters.stream().filter(s -> new BeanProperty(s).equals(property)).findFirst();
     }
-
 }

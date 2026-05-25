@@ -19,12 +19,10 @@ import static java.lang.Boolean.TRUE;
 import static java.lang.Character.getNumericValue;
 import static java.math.BigDecimal.valueOf;
 import static java.nio.ByteBuffer.wrap;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.BufferUnderflowException;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.error.TypeConversionException;
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
@@ -32,12 +30,13 @@ import com.expediagroup.beans.conversion.processor.ConversionProcessor;
  * Provides all method for converting any primitive type to a {@link BigDecimal}.
  */
 public final class BigDecimalConversionProcessor implements ConversionProcessor<BigDecimal> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, BigDecimal> convertByte() {
-        return val -> valueOf(val.doubleValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -45,13 +44,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<byte[], BigDecimal> convertByteArray() {
-        return val -> {
-            try {
-                return valueOf(wrap(val).getDouble());
-            } catch (BufferUnderflowException e) {
-                throw new TypeConversionException("Not enough byte to represents a BigDecimal. At least 8 bytes are required.");
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -59,7 +52,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<Short, BigDecimal> convertShort() {
-        return BigDecimal::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -67,7 +60,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<Integer, BigDecimal> convertInteger() {
-        return BigDecimal::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +68,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<Long, BigDecimal> convertLong() {
-        return BigDecimal::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,7 +76,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<Float, BigDecimal> convertFloat() {
-        return BigDecimal::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -91,7 +84,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<Double, BigDecimal> convertDouble() {
-        return BigDecimal::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,7 +92,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<Character, BigDecimal> convertCharacter() {
-        return val -> valueOf(getNumericValue(val));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,7 +100,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<Boolean, BigDecimal> convertBoolean() {
-        return val -> valueOf(TRUE.equals(val) ? 1 : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +108,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<String, BigDecimal> convertString() {
-        return BigDecimal::new;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,7 +116,7 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<BigInteger, BigDecimal> convertBigInteger() {
-        return val -> valueOf(val.intValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -131,6 +124,6 @@ public final class BigDecimalConversionProcessor implements ConversionProcessor<
      */
     @Override
     public Function<BigDecimal, BigDecimal> convertBigDecimal() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

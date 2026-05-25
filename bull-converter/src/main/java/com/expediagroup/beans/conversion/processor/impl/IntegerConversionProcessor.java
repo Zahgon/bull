@@ -17,12 +17,10 @@ package com.expediagroup.beans.conversion.processor.impl;
 
 import static java.lang.Boolean.TRUE;
 import static java.nio.ByteBuffer.wrap;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.BufferUnderflowException;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.error.TypeConversionException;
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
@@ -30,12 +28,13 @@ import com.expediagroup.beans.conversion.processor.ConversionProcessor;
  * Provides all method for converting any primitive type to a {@link Integer}.
  */
 public final class IntegerConversionProcessor implements ConversionProcessor<Integer> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, Integer> convertByte() {
-        return Byte::intValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,13 +42,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<byte[], Integer> convertByteArray() {
-        return val -> {
-            try {
-                return wrap(val).getInt();
-            } catch (BufferUnderflowException e) {
-                throw new TypeConversionException("Not enough byte to represents an Integer. At least 4 bytes are required.");
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +50,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<Short, Integer> convertShort() {
-        return Short::intValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +58,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<Integer, Integer> convertInteger() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +66,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<Long, Integer> convertLong() {
-        return Long::intValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +74,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<Float, Integer> convertFloat() {
-        return Float::intValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +82,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<Double, Integer> convertDouble() {
-        return Double::intValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +90,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<Character, Integer> convertCharacter() {
-        return Character::getNumericValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +98,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<Boolean, Integer> convertBoolean() {
-        return val -> TRUE.equals(val) ? 1 : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +106,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<String, Integer> convertString() {
-        return Integer::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +114,7 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<BigInteger, Integer> convertBigInteger() {
-        return BigInteger::intValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,6 +122,6 @@ public final class IntegerConversionProcessor implements ConversionProcessor<Int
      */
     @Override
     public Function<BigDecimal, Integer> convertBigDecimal() {
-        return BigDecimal::intValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

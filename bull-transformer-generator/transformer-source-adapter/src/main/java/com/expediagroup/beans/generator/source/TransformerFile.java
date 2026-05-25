@@ -16,13 +16,10 @@
 package com.expediagroup.beans.generator.source;
 
 import static lombok.AccessLevel.PROTECTED;
-
 import java.io.IOException;
 import java.nio.file.Path;
-
 import com.squareup.javapoet.JavaFile;
 import com.squareup.javapoet.TypeSpec;
-
 import lombok.AllArgsConstructor;
 
 /**
@@ -32,6 +29,7 @@ import lombok.AllArgsConstructor;
  */
 @AllArgsConstructor(access = PROTECTED)
 public final class TransformerFile {
+
     /**
      * The transformer source model.
      */
@@ -54,9 +52,6 @@ public final class TransformerFile {
      * @throws IOException if a write error occurs
      */
     public Path write() throws IOException {
-        return JavaFile.builder(packageName, typeSpec)
-                .skipJavaLangImports(true)
-                .build()
-                .writeToPath(basePath);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

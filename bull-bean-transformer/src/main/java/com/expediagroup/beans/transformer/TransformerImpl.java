@@ -22,10 +22,8 @@ import static java.util.Optional.empty;
 import static java.util.Optional.ofNullable;
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.IntStream.range;
-
 import static org.apache.commons.lang3.StringUtils.EMPTY;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
-
 import static com.expediagroup.beans.populator.PopulatorFactory.getPopulator;
 import static com.expediagroup.transformer.base.Defaults.defaultValue;
 import static com.expediagroup.transformer.constant.ClassType.MIXED;
@@ -34,7 +32,6 @@ import static com.expediagroup.transformer.constant.Punctuation.COMMA;
 import static com.expediagroup.transformer.constant.Punctuation.DOT;
 import static com.expediagroup.transformer.constant.Punctuation.LPAREN;
 import static com.expediagroup.transformer.constant.Punctuation.RPAREN;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Parameter;
@@ -43,12 +40,10 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
-
 import com.expediagroup.transformer.annotation.ConstructorArg;
 import com.expediagroup.transformer.error.InvalidBeanException;
 import com.expediagroup.transformer.error.MissingFieldException;
 import com.expediagroup.transformer.model.FieldTransformer;
-
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -57,6 +52,7 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Slf4j
 public class TransformerImpl extends AbstractBeanTransformer {
+
     /**
      * Sentinel used to cache a null result from {@link #getDestFieldName}: means the constructor
      * parameter has no compiled name and carries no {@link ConstructorArg} annotation.
@@ -68,7 +64,8 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * field does not exist in the source and default-value-for-missing-field mode is active.
      * Using a dedicated type avoids confusing a "not-found" result with any real field type.
      */
-    private static final class AbsentFieldType { }
+    private static final class AbsentFieldType {
+    }
 
     /**
      * The {@link Class} token for {@link AbsentFieldType}, used as a sentinel value in
@@ -109,7 +106,8 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @param source the source object to read the field from
      * @param fieldName the field name to read from the source
      */
-    private record EffectiveSource<T>(T source, String fieldName) { }
+    private record EffectiveSource<T>(T source, String fieldName) {
+    }
 
     /**
      * Resolves the effective source object and field name for a destination field.
@@ -140,32 +138,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
     @Override
     @SuppressWarnings("unchecked")
     protected final <T, K> K transform(final T sourceObj, final Class<? extends K> targetClass, final String breadcrumb) {
-        final Deque<Object> stack = rootSourceStack.get();
-        final boolean isRoot = stack.isEmpty();
-        if (isRoot) {
-            stack.push(sourceObj);
-        }
-        try {
-            final K k;
-            if (targetClass.equals(Object.class)) {
-                k = (K) sourceObj;
-            } else {
-                final Optional<Class<?>> builderClass = getBuilderClass(targetClass);
-                if (builderClass.isPresent()) {
-                    k = injectThroughBuilder(sourceObj, targetClass, builderClass.get(), breadcrumb);
-                } else {
-                    k = injectValues(sourceObj, targetClass, breadcrumb);
-                }
-            }
-            if (settings.isValidationEnabled()) {
-                validator.validate(k);
-            }
-            return k;
-        } finally {
-            if (isRoot) {
-                stack.pop();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -198,21 +171,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
      */
     @Override
     protected final <T, K> void transform(final T sourceObj, final K targetObject, final String breadcrumb) {
-        final Deque<Object> stack = rootSourceStack.get();
-        final boolean isRoot = stack.isEmpty();
-        if (isRoot) {
-            stack.push(sourceObj);
-        }
-        try {
-            injectAllFields(sourceObj, targetObject, breadcrumb);
-            if (settings.isValidationEnabled()) {
-                validator.validate(targetObject);
-            }
-        } finally {
-            if (isRoot) {
-                stack.pop();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -284,25 +243,8 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @return a copy of the source object into the destination object
      * @throws InvalidBeanException {@link InvalidBeanException} if the target object is not compliant with the requirements
      */
-    protected <T, K> K handleInjectionException(final T sourceObj, final Class<K> targetClass, final Constructor constructor, final String breadcrumb,
-                                                final Object[] constructorArgs, final boolean forceConstructorInjection, final Exception e) {
-        String errorMsg;
-        if (!classUtils.areParameterNamesAvailable(constructor)) {
-            if (!forceConstructorInjection) {
-                return injectValues(sourceObj, targetClass, constructor, breadcrumb, true);
-            } else {
-                errorMsg = "Constructor's parameters name have been removed from the compiled code. "
-                        + "This caused a problems during the: " + targetClass.getSimpleName() + " injection. "
-                        + "Consider to use: @ConstructorArg annotation: https://github.com/ExpediaGroup/bull#different-field-names-defining-constructor-args "
-                        + "or add the property: <parameters>true</parameters> to your maven-compiler configuration";
-            }
-        } else {
-            errorMsg = "Constructor invoked with wrong arguments. Expected: " + constructor + "; Found: "
-                    + getFormattedConstructorArgs(targetClass, constructorArgs)
-                    + ". Double check that each " + targetClass.getSimpleName() + "'s field have the same type and name than the source object: "
-                    + sourceObj.getClass().getName() + " otherwise specify a transformer configuration. Error message: " + e.getMessage();
-        }
-        throw new InvalidBeanException(errorMsg, e);
+    protected <T, K> K handleInjectionException(final T sourceObj, final Class<K> targetClass, final Constructor constructor, final String breadcrumb, final Object[] constructorArgs, final boolean forceConstructorInjection, final Exception e) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -313,9 +255,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @return the formatted constructor arguments
      */
     private <K> String getFormattedConstructorArgs(final Class<K> targetClass, final Object[] constructorArgs) {
-        return stream(constructorArgs)
-                .map(arg -> isNull(arg) ? "null" : arg.getClass().getName())
-                .collect(joining(COMMA.getSymbol(), targetClass.getName() + LPAREN.getSymbol(), RPAREN.getSymbol()));
+        return stream(constructorArgs).map(arg -> isNull(arg) ? "null" : arg.getClass().getName()).collect(joining(COMMA.getSymbol(), targetClass.getName() + LPAREN.getSymbol(), RPAREN.getSymbol()));
     }
 
     /**
@@ -324,12 +264,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @return true if the parameter names are defined or the parameters are annotated with: {@link ConstructorArg}
      */
     protected boolean canBeInjectedByConstructorParams(final Constructor constructor) {
-        final String cacheKey = "CanBeInjectedByConstructorParams-" + constructor.getDeclaringClass().getName();
-        return cacheManager.getFromCache(cacheKey, Boolean.class).orElseGet(() -> {
-            final boolean res = classUtils.areParameterNamesAvailable(constructor) || classUtils.allParameterAnnotatedWith(constructor, ConstructorArg.class);
-            cacheManager.cacheObject(cacheKey, res);
-            return res;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -345,19 +280,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @throws InvalidBeanException {@link InvalidBeanException} if there is an error while retrieving the constructor args parameter
      */
     protected <T, K> Object[] getConstructorArgsValues(final T sourceObj, final Class<K> targetClass, final Constructor constructor, final String breadcrumb) {
-        final Parameter[] constructorParameters = classUtils.getConstructorParameters(constructor);
-        // mapToObj makes the stream safe to parallelize in the future (no side-effectful array writes).
-        return range(0, constructorParameters.length)
-                //.parallel()
-                .mapToObj(i -> {
-                    String destFieldName = getDestFieldName(constructorParameters[i], targetClass.getName());
-                    if (isNull(destFieldName)) {
-                        return classUtils.getDefaultTypeValue(constructorParameters[i].getType());
-                    }
-                    EffectiveSource<T> effective = resolveEffectiveSource(sourceObj, destFieldName, breadcrumb);
-                    return getFieldValue(effective.source(), effective.fieldName(), targetClass, reflectionUtils.getDeclaredField(destFieldName, targetClass), breadcrumb);
-                })
-                .toArray(Object[]::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -397,9 +320,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
         if (constructorParameter.isNamePresent()) {
             destFieldName = constructorParameter.getName();
         } else {
-            destFieldName = ofNullable(reflectionUtils.getParameterAnnotation(constructorParameter, ConstructorArg.class, declaringClassName))
-                    .map(ConstructorArg::value)
-                    .orElse(null);
+            destFieldName = ofNullable(reflectionUtils.getParameterAnnotation(constructorParameter, ConstructorArg.class, declaringClassName)).map(ConstructorArg::value).orElse(null);
         }
         cacheManager.cacheObject(cacheKey, destFieldName, ABSENT_FIELD_NAME);
         return destFieldName;
@@ -418,9 +339,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
      */
     private <T, K> Object[] getConstructorValuesFromFields(final T sourceObj, final Class<K> targetClass, final String breadcrumb) {
         final List<Field> declaredFields = classUtils.getDeclaredFields(targetClass, true);
-        return declaredFields.stream()
-                .map(field -> getFieldValue(sourceObj, (K) null, targetClass, field, breadcrumb))
-                .toArray(Object[]::new);
+        return declaredFields.stream().map(field -> getFieldValue(sourceObj, (K) null, targetClass, field, breadcrumb)).toArray(Object[]::new);
     }
 
     /**
@@ -477,9 +396,8 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @throws InvalidBeanException {@link InvalidBeanException} if an error occurs while retrieving the value
      */
     private <T, K> void injectFields(final List<Field> fieldList, final T sourceObj, final K targetObject, final Class<K> targetObjectClass, final String breadcrumb) {
-        fieldList
-                //.parallelStream()
-                .forEach(setFieldValue(sourceObj, targetObject, targetObjectClass, breadcrumb));
+        fieldList.//.parallelStream()
+        forEach(setFieldValue(sourceObj, targetObject, targetObjectClass, breadcrumb));
     }
 
     private <T, K> Object getFieldValue(final T sourceObj, final K targetObject, final Class<K> targetClass, final Field field, final String breadcrumb) {
@@ -503,8 +421,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
         return getFieldValue(sourceObj, sourceFieldName, null, targetClass, field, breadcrumb);
     }
 
-    private <T, K> Object getFieldValue(final T sourceObj, final String sourceFieldName, final K targetObject,
-                                        final Class<K> targetClass, final Field field, final String breadcrumb) {
+    private <T, K> Object getFieldValue(final T sourceObj, final String sourceFieldName, final K targetObject, final Class<K> targetClass, final Field field, final String breadcrumb) {
         String fieldBreadcrumb = evalBreadcrumb(field.getName(), breadcrumb);
         Class<?> fieldType = field.getType();
         if (doSkipTransformation(fieldBreadcrumb)) {
@@ -518,12 +435,12 @@ public class TransformerImpl extends AbstractBeanTransformer {
             // is not a primitive type or an optional && there are no transformer function
             // defined it recursively evaluates the value
             boolean notPrimitiveAndNotSpecialType = !primitiveType && !classUtils.isSpecialType(fieldType);
-            if (!isTransformerFunctionDefined
-                    && (notPrimitiveAndNotSpecialType || Optional.class.isAssignableFrom(fieldValue.getClass()))) {
+            if (!isTransformerFunctionDefined && (notPrimitiveAndNotSpecialType || Optional.class.isAssignableFrom(fieldValue.getClass()))) {
                 fieldValue = getFieldValue(targetClass, field, fieldValue, fieldBreadcrumb);
             }
         } else if (primitiveType && settings.isDefaultValueForMissingPrimitiveField() && !isTransformerFunctionDefined) {
-            fieldValue = defaultValue(fieldType); // assign the default value
+            // assign the default value
+            fieldValue = defaultValue(fieldType);
         }
         fieldValue = getTransformedValue(transformerFunction, fieldValue, sourceObj.getClass(), sourceFieldName, field, primitiveType, fieldBreadcrumb);
         return fieldValue;
@@ -538,17 +455,15 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @return the existing value for a given field in the target object (if any) otherwise it gets the default one.
      */
     private <K> Object getDefaultFieldValue(final K targetObject, final String fieldBreadcrumb, final Class<?> fieldType) {
-        return Optional.ofNullable(targetObject)
-                .map(to -> {
-                    Object fieldValue;
-                    try {
-                        fieldValue = reflectionUtils.getFieldValue(to, fieldBreadcrumb, fieldType);
-                    } catch (Exception e) {
-                        fieldValue = defaultValue(fieldType);
-                    }
-                    return fieldValue;
-                })
-                .orElseGet(() -> defaultValue(fieldType));
+        return Optional.ofNullable(targetObject).map(to -> {
+            Object fieldValue;
+            try {
+                fieldValue = reflectionUtils.getFieldValue(to, fieldBreadcrumb, fieldType);
+            } catch (Exception e) {
+                fieldValue = defaultValue(fieldType);
+            }
+            return fieldValue;
+        }).orElseGet(() -> defaultValue(fieldType));
     }
 
     /**
@@ -564,9 +479,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @return the transformer function.
      */
     @SuppressWarnings("unchecked")
-    private Object getTransformedValue(final FieldTransformer transformerFunction, final Object fieldValue,
-                                       final Class<?> sourceObjectClass, final String sourceFieldName, final Field field,
-                                       final boolean isDestinationFieldPrimitiveType, final String breadcrumb) {
+    private Object getTransformedValue(final FieldTransformer transformerFunction, final Object fieldValue, final Class<?> sourceObjectClass, final String sourceFieldName, final Field field, final boolean isDestinationFieldPrimitiveType, final String breadcrumb) {
         Object transformedValue = fieldValue;
         if (settings.isPrimitiveTypeConversionEnabled() && isDestinationFieldPrimitiveType) {
             transformedValue = applyPrimitiveTypeConversion(sourceObjectClass, sourceFieldName, field, breadcrumb, transformedValue);
@@ -607,8 +520,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
             } else if (!isFieldTransformerDefined && !settings.isSetDefaultValueForMissingField()) {
                 throw e;
             } else {
-                log.debug("Field '{}' not found in source type '{}'; field transformer will receive null.",
-                        sourceFieldName, sourceObj.getClass().getName());
+                log.debug("Field '{}' not found in source type '{}'; field transformer will receive null.", sourceFieldName, sourceObj.getClass().getName());
             }
         } catch (Exception e) {
             if (!isFieldTransformerDefined) {
@@ -670,8 +582,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @return the transformer function.
      */
     @SuppressWarnings("unchecked")
-    private Object applyPrimitiveTypeConversion(final Class<?> sourceObjectClass, final String sourceFieldName,
-                                                final Field field, final String fieldTransformerKey, final Object fieldValue) {
+    private Object applyPrimitiveTypeConversion(final Class<?> sourceObjectClass, final String sourceFieldName, final Field field, final String fieldTransformerKey, final Object fieldValue) {
         Object transformedValue = fieldValue;
         FieldTransformer primitiveTypeTransformer = getPrimitiveTypeTransformer(sourceObjectClass, sourceFieldName, field, fieldTransformerKey);
         if (nonNull(primitiveTypeTransformer)) {
@@ -689,8 +600,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
      * @return the default type transformer function
      */
     @SuppressWarnings("rawtypes")
-    private FieldTransformer getPrimitiveTypeTransformer(final Class<?> sourceObjectClass, final String sourceFieldName,
-                                                         final Field field, final String fieldTransformerKey) {
+    private FieldTransformer getPrimitiveTypeTransformer(final Class<?> sourceObjectClass, final String sourceFieldName, final Field field, final String fieldTransformerKey) {
         String cacheKey = TRANSFORMER_FUNCTION_CACHE_PREFIX + "-" + field.getDeclaringClass().getName() + "-" + fieldTransformerKey + "-" + field.getName();
         var fromCache = cacheManager.getFromCache(cacheKey, FieldTransformer.class);
         if (fromCache.isPresent()) {
@@ -702,9 +612,7 @@ public class TransformerImpl extends AbstractBeanTransformer {
         FieldTransformer primitiveTypeTransformer = null;
         Class<?> sourceFieldType = getSourceFieldType(sourceObjectClass, sourceFieldName);
         if (nonNull(sourceFieldType)) {
-            primitiveTypeTransformer = conversionAnalyzer.getConversionFunction(sourceFieldType, field.getType())
-                    .map(conversionFunction -> new FieldTransformer<>(fieldTransformerKey, conversionFunction))
-                    .orElse(null);
+            primitiveTypeTransformer = conversionAnalyzer.getConversionFunction(sourceFieldType, field.getType()).map(conversionFunction -> new FieldTransformer<>(fieldTransformerKey, conversionFunction)).orElse(null);
         }
         if (primitiveTypeTransformer != null) {
             cacheManager.cacheObject(cacheKey, primitiveTypeTransformer);
@@ -726,11 +634,6 @@ public class TransformerImpl extends AbstractBeanTransformer {
      */
     @SuppressWarnings("unchecked")
     private <K> Object getFieldValue(final Class<K> targetClass, final Field field, final Object fieldValue, final String breadcrumb) {
-        return getPopulator(field.getType(), fieldValue.getClass(), this)
-                .map(populator -> populator.getPopulatedObject(targetClass, field.getName(), fieldValue))
-                .orElseGet(() ->
-                        // recursively inject object
-                        transform(fieldValue, classUtils.getConcreteClass(field, fieldValue), breadcrumb)
-                );
+        return getPopulator(field.getType(), fieldValue.getClass(), this).map(populator -> populator.getPopulatedObject(targetClass, field.getName(), fieldValue)).orElseGet(() -> transform(fieldValue, classUtils.getConcreteClass(field, fieldValue), breadcrumb));
     }
 }

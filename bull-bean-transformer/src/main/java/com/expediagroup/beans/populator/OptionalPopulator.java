@@ -16,10 +16,8 @@
 package com.expediagroup.beans.populator;
 
 import static java.util.Optional.ofNullable;
-
 import java.lang.reflect.Field;
 import java.util.Optional;
-
 import com.expediagroup.beans.transformer.BeanTransformer;
 
 /**
@@ -40,15 +38,6 @@ class OptionalPopulator extends Populator<Object> {
      */
     @Override
     public Object getPopulatedObject(final Field field, final Object fieldValue) {
-        Object res = null;
-        var optionalFieldValue = (Optional) fieldValue;
-        if (optionalFieldValue.isPresent()) {
-            res = transform(optionalFieldValue.get(), field.getType());
-        }
-        // if the field type in the target class is not an optional it puts the value inside an optional
-        if (field.getType() == Optional.class) {
-            res = ofNullable(res);
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

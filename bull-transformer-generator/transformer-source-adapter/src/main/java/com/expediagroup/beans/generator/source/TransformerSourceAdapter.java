@@ -17,10 +17,8 @@ package com.expediagroup.beans.generator.source;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
-
 import com.expediagroup.beans.generator.core.Transformer;
 import com.expediagroup.beans.generator.core.TransformerSpec;
-
 import lombok.Builder;
 
 /**
@@ -33,6 +31,7 @@ import lombok.Builder;
  */
 @Builder
 public class TransformerSourceAdapter {
+
     /**
      * The default source path if none is specified.
      */
@@ -70,8 +69,6 @@ public class TransformerSourceAdapter {
      * @return a new Transformer source file
      */
     public <A, B> TransformerFile newTransformerFile(final Class<A> source, final Class<B> destination) {
-        return new TransformerFile(
-                new SourceTransformerSpec(spec).build(source, destination), basePath, packageName
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
 package com.expediagroup.transformer.constant;
 
 import static lombok.AccessLevel.PRIVATE;
-
 import lombok.NoArgsConstructor;
 
 /**
@@ -24,6 +23,7 @@ import lombok.NoArgsConstructor;
  */
 @NoArgsConstructor(access = PRIVATE)
 public enum MethodPrefix {
+
     /**
      * Getter method prefix.
      */
@@ -42,6 +42,6 @@ public enum MethodPrefix {
      * @return the method prefix.
      */
     public final String getPrefix() {
-        return name().toLowerCase();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

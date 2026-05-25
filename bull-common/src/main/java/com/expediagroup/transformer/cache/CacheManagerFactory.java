@@ -16,12 +16,9 @@
 package com.expediagroup.transformer.cache;
 
 import static com.expediagroup.transformer.validator.Validator.notNull;
-
 import static lombok.AccessLevel.PRIVATE;
-
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import lombok.NoArgsConstructor;
 
 /**
@@ -29,6 +26,7 @@ import lombok.NoArgsConstructor;
  */
 @NoArgsConstructor(access = PRIVATE)
 public final class CacheManagerFactory {
+
     /**
      * Cache store.
      */
@@ -40,7 +38,6 @@ public final class CacheManagerFactory {
      * @return a cache manager instance
      */
     public static CacheManager getCacheManager(final String cacheName) {
-        notNull(cacheName, "cacheName cannot be null!");
-        return new CacheManager(CACHE_MAP.computeIfAbsent(cacheName, k -> new ConcurrentHashMap<>()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -24,6 +24,7 @@ import com.squareup.javapoet.CodeBlock;
  * to create mapping code specialized for different kinds of source and destination.
  */
 public abstract class MappingCode {
+
     /**
      * A reusable instance of ClassUtils for introspecting types.
      */
@@ -42,11 +43,7 @@ public abstract class MappingCode {
      * @return the code block
      */
     public final CodeBlock build() {
-        return CodeBlock.builder()
-                .addStatement(creation())
-                .add(initialization())
-                .addStatement(returning())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +70,7 @@ public abstract class MappingCode {
      * @return the code block
      */
     protected CodeBlock returning() {
-        return CodeBlock.of("return destination");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,6 +78,6 @@ public abstract class MappingCode {
      * @return the class utils
      */
     protected final ClassUtils getClassUtils() {
-        return classUtils;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

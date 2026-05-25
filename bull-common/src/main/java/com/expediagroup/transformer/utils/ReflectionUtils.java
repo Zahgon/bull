@@ -20,15 +20,12 @@ import static java.lang.invoke.MethodHandles.lookup;
 import static java.lang.invoke.MethodHandles.privateLookupIn;
 import static java.lang.invoke.MethodType.methodType;
 import static java.lang.reflect.Modifier.isPublic;
-
 import static org.apache.commons.lang3.ArrayUtils.isEmpty;
 import static org.apache.commons.lang3.StringUtils.capitalize;
-
 import static com.expediagroup.transformer.cache.CacheManagerFactory.getCacheManager;
 import static com.expediagroup.transformer.constant.MethodPrefix.GET;
 import static com.expediagroup.transformer.constant.MethodPrefix.IS;
 import static com.expediagroup.transformer.constant.MethodPrefix.SET;
-
 import java.lang.annotation.Annotation;
 import java.lang.invoke.CallSite;
 import java.lang.invoke.MethodHandles;
@@ -44,7 +41,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
-
 import com.expediagroup.transformer.cache.CacheManager;
 import com.expediagroup.transformer.error.InvalidBeanException;
 import com.expediagroup.transformer.error.MissingFieldException;
@@ -58,6 +54,7 @@ import com.expediagroup.transformer.model.MapType;
  * Reflection class utils.
  */
 public final class ReflectionUtils {
+
     /**
      * boolean type name.
      */
@@ -96,11 +93,7 @@ public final class ReflectionUtils {
      * @return the method result
      */
     public Object invokeMethod(final Method method, final Object target, final Object... args) {
-        try {
-            return method.invoke(target, args);
-        } catch (final Exception e) {
-            throw handleReflectionException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,15 +102,7 @@ public final class ReflectionUtils {
      * @return true if the method is a setter method, false otherwise
      */
     public boolean isSetter(final Method method) {
-        final String cacheKey = "IsSetter-" + method.getDeclaringClass().getName() + '-' + method.getName();
-        return CACHE_MANAGER.getFromCache(cacheKey, Boolean.class).orElseGet(() -> {
-            boolean res = isPublic(method.getModifiers())
-                    && method.getName().matches(SETTER_METHOD_NAME_REGEX)
-                    && method.getParameterTypes().length == 1
-                    && method.getReturnType().equals(void.class);
-            CACHE_MANAGER.cacheObject(cacheKey, res);
-            return res;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,15 +111,7 @@ public final class ReflectionUtils {
      * @return true if the method is a getter method, false otherwise
      */
     public boolean isGetter(final Method method) {
-        final String cacheKey = "IsGetter-" + method.getDeclaringClass().getName() + '-' + method.getName();
-        return CACHE_MANAGER.getFromCache(cacheKey, Boolean.class).orElseGet(() -> {
-            boolean res = isPublic(method.getModifiers())
-                    && method.getName().matches(GETTER_METHOD_NAME_REGEX)
-                    && method.getParameterTypes().length == 0
-                    && !method.getReturnType().equals(void.class);
-            CACHE_MANAGER.cacheObject(cacheKey, res);
-            return res;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -144,7 +121,7 @@ public final class ReflectionUtils {
      * @return the field value
      */
     public Object getFieldValue(final Object target, final Field field) {
-        return getFieldValue(target, field.getName(), field.getType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,20 +133,7 @@ public final class ReflectionUtils {
      */
     @SuppressWarnings("unchecked")
     public Object getFieldValue(final Object target, final String fieldName, final Class<?> fieldType) {
-        Object fieldValue = getRealTarget(target);
-        for (String currFieldName : fieldName.split(DOT_SPLIT_REGEX)) {
-            if (fieldValue == null) {
-                break;
-            }
-            try {
-                fieldValue = getGetterMethodFunction(fieldValue.getClass(), currFieldName).apply(fieldValue);
-            } catch (final ClassCastException | MissingMethodException | InvalidBeanException e) {
-                fieldValue = getFieldValueDirectAccess(fieldValue, currFieldName);
-            } catch (final MissingFieldException e) {
-                fieldValue = invokeMethod(getGetterMethod(fieldValue.getClass(), currFieldName, fieldType), fieldValue);
-            }
-        }
-        return fieldValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,12 +170,7 @@ public final class ReflectionUtils {
             try {
                 Class<?> fieldType = getDeclaredFieldType(fieldName, fieldClass);
                 var privateLookupIn = privateLookupIn(fieldClass, METHOD_HANDLES_LOOKUP);
-                CallSite site = metafactory(privateLookupIn,
-                        "apply",
-                        methodType(Function.class),
-                        methodType(Object.class, Object.class),
-                        privateLookupIn.findVirtual(fieldClass, getGetterMethodPrefix(fieldType) + capitalize(fieldName), methodType(fieldType)),
-                        methodType(fieldType, fieldClass));
+                CallSite site = metafactory(privateLookupIn, "apply", methodType(Function.class), methodType(Object.class, Object.class), privateLookupIn.findVirtual(fieldClass, getGetterMethodPrefix(fieldType) + capitalize(fieldName), methodType(fieldType)), methodType(fieldType, fieldClass));
                 function = (Function) site.getTarget().invokeExact();
             } catch (NoSuchFieldException | MissingFieldException e) {
                 throw new MissingFieldException(e.getMessage());
@@ -233,8 +192,7 @@ public final class ReflectionUtils {
      * @return the annotation
      */
     public <A extends Annotation> A getFieldAnnotation(final Field field, final Class<A> annotationClazz) {
-        final String cacheKey = "FieldAnnotation-" + field.getDeclaringClass().getName() + "-" + field.getName() + "-" + annotationClazz.getName();
-        return getAnnotation(field, annotationClazz, cacheKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,8 +204,7 @@ public final class ReflectionUtils {
      * @return the annotation
      */
     public <A extends Annotation> A getParameterAnnotation(final Parameter parameter, final Class<A> annotationClazz, final String declaringClassName) {
-        final String cacheKey = "ParameterAnnotation-" + declaringClassName + "-" + parameter.getName() + "-" + annotationClazz.getName();
-        return getAnnotation(parameter, annotationClazz, cacheKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,17 +275,7 @@ public final class ReflectionUtils {
      * @return the field corresponding to the given name.
      */
     public Field getDeclaredField(final String fieldName, final Class<?> targetClass) {
-        final String cacheKey = "ClassDeclaredFieldDotNotation-" + targetClass.getName() + "-" + fieldName;
-        return CACHE_MANAGER.getFromCache(cacheKey, Field.class).orElseGet(() -> {
-            Field field = null;
-            Class<?> currentClass = targetClass;
-            for (String currFieldName : fieldName.split(DOT_SPLIT_REGEX)) {
-                field = getClassDeclaredField(currFieldName, currentClass);
-                currentClass = field.getType();
-            }
-            CACHE_MANAGER.cacheObject(cacheKey, field);
-            return field;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -338,12 +285,7 @@ public final class ReflectionUtils {
      * @return the class field of the given field.
      */
     public Class<?> getDeclaredFieldType(final String fieldName, final Class<?> clazz) {
-        final String cacheKey = "FieldType-" + clazz.getName() + "-" + fieldName;
-        return CACHE_MANAGER.getFromCache(cacheKey, Class.class).orElseGet(() -> {
-            Class<?> fieldType = getDeclaredField(fieldName, clazz).getType();
-            CACHE_MANAGER.cacheObject(cacheKey, fieldType);
-            return fieldType;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -353,7 +295,7 @@ public final class ReflectionUtils {
      * @param fieldValue the value to set
      */
     public void setFieldValue(final Object target, final String fieldName, final Object fieldValue) {
-        setFieldValue(target, getDeclaredField(fieldName, target.getClass()), fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -363,13 +305,7 @@ public final class ReflectionUtils {
      * @param fieldValue the value to set
      */
     public void setFieldValue(final Object target, final Field field, final Object fieldValue) {
-        try {
-            setFieldValueWithoutSetterMethod(target, field, fieldValue);
-        } catch (final IllegalArgumentException e) {
-            throw e;
-        } catch (final Exception e) {
-            invokeMethod(getSetterMethodForField(target.getClass(), field.getName(), field.getType()), target, fieldValue);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -379,11 +315,7 @@ public final class ReflectionUtils {
      * @param fieldValue the value to set
      */
     void setFieldValueWithoutSetterMethod(final Object target, final Field field, final Object fieldValue) {
-        try {
-            field.set(target, fieldValue);
-        } catch (final Exception e) {
-            throw handleReflectionException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -422,17 +354,7 @@ public final class ReflectionUtils {
      * @throws MissingMethodException if the method does not exists
      */
     public Method getSetterMethodForField(final Class<?> fieldClass, final String fieldName, final Class<?> fieldType) {
-        final String cacheKey = "SetterMethod-" + fieldClass.getName() + '-' + fieldName;
-        return CACHE_MANAGER.getFromCache(cacheKey, Method.class).orElseGet(() -> {
-            try {
-                var method = fieldClass.getMethod(SET.getPrefix() + capitalize(fieldName), fieldType);
-                method.setAccessible(true);
-                CACHE_MANAGER.cacheObject(cacheKey, method);
-                return method;
-            } catch (NoSuchMethodException e) {
-                throw new MissingMethodException(e.getMessage());
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -441,15 +363,7 @@ public final class ReflectionUtils {
      * @return the generic type class
      */
     public Class<?> getGenericFieldType(final Field field) {
-        final String cacheKey = "GenericFieldType-" + field.getDeclaringClass().getName() + '-' + field.getName();
-        return CACHE_MANAGER.getFromCache(cacheKey, Class.class).orElseGet(() -> {
-            Class<?> res = null;
-            if (ParameterizedType.class.isAssignableFrom(field.getGenericType().getClass())) {
-                res = getGenericClassType((ParameterizedType) field.getGenericType());
-            }
-            CACHE_MANAGER.cacheObject(cacheKey, res);
-            return res;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -479,9 +393,7 @@ public final class ReflectionUtils {
         if (actualTypeArguments.length == 0) {
             return null;
         }
-        return actualTypeArguments[0] instanceof WildcardType wt
-                ? getGenericClassType(wt)
-                : (Class<?>) actualTypeArguments[0];
+        return actualTypeArguments[0] instanceof WildcardType wt ? getGenericClassType(wt) : (Class<?>) actualTypeArguments[0];
     }
 
     /**
@@ -492,26 +404,7 @@ public final class ReflectionUtils {
      * @return the generic type class
      */
     public MapType getMapGenericType(final Type fieldType, final String declaringClass, final String fieldName) {
-        final Class<?> fieldClass = getArgumentTypeClass(fieldType, declaringClass, fieldName, false);
-        final String cacheKey = "MapGenericFieldType-" + fieldClass.getName() + '-' + fieldName;
-        return CACHE_MANAGER.getFromCache(cacheKey, MapType.class).orElseGet(() -> {
-            if (!Map.class.isAssignableFrom(fieldClass)) {
-                throw new IllegalArgumentException("Type for object: " + fieldName + " is invalid. "
-                                + "It cannot be assigned from: " + Map.class.getName() + ".");
-            }
-            MapElemType keyType, elemType;
-            if (ParameterizedType.class.isAssignableFrom(fieldType.getClass())) {
-                final ParameterizedType genericType = (ParameterizedType) fieldType;
-                keyType = getMapElemType(genericType.getActualTypeArguments()[0], declaringClass, fieldName);
-                elemType = getMapElemType(genericType.getActualTypeArguments()[1], declaringClass, fieldName);
-            } else {
-                keyType = buildItemType(fieldType, declaringClass, fieldName);
-                elemType = buildItemType(fieldType, declaringClass, fieldName);
-            }
-            final var mapType = new MapType(keyType, elemType);
-            CACHE_MANAGER.cacheObject(cacheKey, mapType);
-            return mapType;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -546,10 +439,7 @@ public final class ReflectionUtils {
      * @return the {@link ItemType} object
      */
     private ItemType buildItemType(final Object argument, final String declaringClass, final String fieldName) {
-        return ItemType.builder()
-                .objectClass(getArgumentTypeClass(argument, declaringClass, fieldName, false))
-                .genericClass(getArgumentTypeClass(argument, declaringClass, fieldName, true))
-                .build();
+        return ItemType.builder().objectClass(getArgumentTypeClass(argument, declaringClass, fieldName, false)).genericClass(getArgumentTypeClass(argument, declaringClass, fieldName, true)).build();
     }
 
     /**
@@ -562,25 +452,7 @@ public final class ReflectionUtils {
      * @return the given argument class type
      */
     public Class<?> getArgumentTypeClass(final Object argument, final String declaringClass, final String fieldName, final boolean getNestedGenericClass) {
-        final boolean argumentIsTypeClass = argument instanceof Class;
-        final String cacheKey = "ArgumentTypeClass-" + declaringClass + "-" + fieldName + "-" + getNestedGenericClass + "-"
-                + "-" + (argumentIsTypeClass || !List.class.isAssignableFrom(argument.getClass()) ? argument : argument.getClass());
-        return CACHE_MANAGER.getFromCache(cacheKey, Class.class)
-                .map(atc -> atc == EmptyValue.class ? null : atc)
-                .orElseGet(() -> {
-                    Class<?> res = null;
-                    if (argumentIsTypeClass) {
-                        res = getNestedGenericClass ? null : (Class<?>) argument;
-                    } else if (ParameterizedType.class.isAssignableFrom(argument.getClass())) {
-                        res = getNestedGenericClass
-                                ? getArgumentTypeClass(((ParameterizedType) argument).getActualTypeArguments()[0], declaringClass, fieldName, false)
-                                : (Class<?>) ((ParameterizedType) argument).getRawType();
-                    } else if (WildcardType.class.isAssignableFrom(argument.getClass())) {
-                        res = getGenericClassType((WildcardType) argument);
-                    }
-                    CACHE_MANAGER.cacheObject(cacheKey, res, EmptyValue.class);
-                    return res;
-                });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -589,12 +461,7 @@ public final class ReflectionUtils {
      * @return the array class
      */
     public Class<?> getArrayType(final Field arrayField) {
-        final String cacheKey = "ArrayType-" + arrayField.getDeclaringClass().getName();
-        return CACHE_MANAGER.getFromCache(cacheKey, Class.class).orElseGet(() -> {
-            final Class<?> arrayType = arrayField.getType().getComponentType();
-            CACHE_MANAGER.cacheObject(cacheKey, arrayType);
-            return arrayType;
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -603,13 +470,6 @@ public final class ReflectionUtils {
      * @return the exception to be thrown
      */
     RuntimeException handleReflectionException(final Exception ex) {
-        if (ex instanceof NoSuchMethodException e) {
-            return new MissingMethodException("Method not found: " + e.getMessage());
-        } else if (ex instanceof IllegalAccessException e) {
-            return new IllegalStateException("Could not access method: " + e.getMessage(), e);
-        } else if (ex instanceof RuntimeException e) {
-            return e;
-        }
-        return new UndeclaredThrowableException(ex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

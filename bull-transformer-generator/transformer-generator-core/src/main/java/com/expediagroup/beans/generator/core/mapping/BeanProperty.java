@@ -16,11 +16,8 @@
 package com.expediagroup.beans.generator.core.mapping;
 
 import static com.expediagroup.transformer.constant.MethodPrefix.IS;
-
 import java.lang.reflect.Method;
-
 import org.apache.commons.lang3.StringUtils;
-
 import lombok.EqualsAndHashCode;
 
 /**
@@ -29,6 +26,7 @@ import lombok.EqualsAndHashCode;
  */
 @EqualsAndHashCode
 final class BeanProperty {
+
     /**
      * The length of a short prefix, usually "is".
      */
@@ -51,13 +49,11 @@ final class BeanProperty {
      */
     BeanProperty(final Method accessor) {
         var methodName = accessor.getName();
-        this.name = methodName.startsWith(IS.getPrefix())
-                ? methodName.substring(SHORT_PREFIX_LENGTH)
-                : methodName.substring(REGULAR_PREFIX_LENGTH);
+        this.name = methodName.startsWith(IS.getPrefix()) ? methodName.substring(SHORT_PREFIX_LENGTH) : methodName.substring(REGULAR_PREFIX_LENGTH);
     }
 
     @Override
     public String toString() {
-        return StringUtils.uncapitalize(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

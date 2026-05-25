@@ -18,19 +18,19 @@ package com.expediagroup.beans.conversion.processor.impl;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
 /**
  * Provides all method for converting any primitive type to a {@link Boolean}.
  */
 public final class BooleanConversionProcessor implements ConversionProcessor<Boolean> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, Boolean> convertByte() {
-        return val -> val != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,7 +38,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<byte[], Boolean> convertByteArray() {
-        return val -> val[0] != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -46,7 +46,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<Short, Boolean> convertShort() {
-        return val -> val != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -54,7 +54,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<Integer, Boolean> convertInteger() {
-        return val -> val != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +62,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<Long, Boolean> convertLong() {
-        return val -> val != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +70,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<Float, Boolean> convertFloat() {
-        return val -> val != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +78,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<Double, Boolean> convertDouble() {
-        return val -> val != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,7 +86,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<Character, Boolean> convertCharacter() {
-        return val -> val == 'T';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +94,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<Boolean, Boolean> convertBoolean() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -102,7 +102,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<String, Boolean> convertString() {
-        return Boolean::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,7 +110,7 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<BigInteger, Boolean> convertBigInteger() {
-        return val -> val.intValue() != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,6 +118,6 @@ public final class BooleanConversionProcessor implements ConversionProcessor<Boo
      */
     @Override
     public Function<BigDecimal, Boolean> convertBigDecimal() {
-        return val -> val.intValue() != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

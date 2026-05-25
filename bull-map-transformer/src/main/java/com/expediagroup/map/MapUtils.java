@@ -22,11 +22,12 @@ import com.expediagroup.map.transformer.MapTransformerImpl;
  * Set of Map utilities.
  */
 public class MapUtils {
+
     /**
      * Returns a Map Transformer.
      * @return a {@link MapTransformer} instance.
      */
     public final MapTransformer getTransformer() {
-        return new MapTransformerImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

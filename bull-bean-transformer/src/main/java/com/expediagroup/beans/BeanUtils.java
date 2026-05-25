@@ -16,9 +16,7 @@
 package com.expediagroup.beans;
 
 import static com.expediagroup.transformer.validator.Validator.notNull;
-
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.Converter;
 import com.expediagroup.beans.conversion.ConverterImpl;
 import com.expediagroup.beans.transformer.BeanTransformer;
@@ -40,7 +38,7 @@ public class BeanUtils {
      * @throws IllegalArgumentException if any parameter is invalid
      */
     public static <T, K> Function<T, K> getTransformer(final Class<K> targetClass) {
-        return fromBean -> new TransformerImpl().transform(fromBean, targetClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,8 +51,7 @@ public class BeanUtils {
      * @throws IllegalArgumentException if any parameter is invalid
      */
     public static <T, K> Function<T, K> getTransformer(final BeanTransformer beanTransformer, final Class<K> targetClass) {
-        notNull(beanTransformer, "beanTransformer cannot be null!");
-        return fromBean -> beanTransformer.transform(fromBean, targetClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,7 +59,7 @@ public class BeanUtils {
      * @return a {@link BeanTransformer} instance.
      */
     public final BeanTransformer getTransformer() {
-        return new TransformerImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -70,7 +67,7 @@ public class BeanUtils {
      * @return a Bean Validator instance.
      */
     public final Validator getValidator() {
-        return new ValidatorImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +75,6 @@ public class BeanUtils {
      * @return a {@link Converter} instance.
      */
     public final Converter getPrimitiveTypeConverter() {
-        return new ConverterImpl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

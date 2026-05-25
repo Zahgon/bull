@@ -17,12 +17,9 @@ package com.expediagroup.transformer.cache;
 
 import static java.util.Objects.nonNull;
 import static java.util.Optional.ofNullable;
-
 import static lombok.AccessLevel.PROTECTED;
-
 import java.util.Map;
 import java.util.Optional;
-
 import lombok.AllArgsConstructor;
 
 /**
@@ -30,6 +27,7 @@ import lombok.AllArgsConstructor;
  */
 @AllArgsConstructor(access = PROTECTED)
 public final class CacheManager {
+
     /**
      * Cache store.
      */
@@ -42,7 +40,7 @@ public final class CacheManager {
      * @param <T> the class object type.
      */
     public <T> void cacheObject(final String cacheKey, final T object) {
-        cacheObject(cacheKey, object, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,11 +51,7 @@ public final class CacheManager {
      * @param <T> the class object type.
      */
     public <T> void cacheObject(final String cacheKey, final T object, final Object defaultValue) {
-        if (nonNull(object)) {
-            cacheMap.put(cacheKey, object);
-        } else if (nonNull(defaultValue)) {
-            cacheMap.put(cacheKey, defaultValue);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +62,7 @@ public final class CacheManager {
      * @return the cached object or {@code Optional.empty()} if not existing.
      */
     public <T> Optional<T> getFromCache(final String cacheKey, final Class<? extends T> objectClass) {
-        return ofNullable(cacheMap.get(cacheKey)).map(objectClass::cast);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -76,7 +70,7 @@ public final class CacheManager {
      * @param cacheKey the cache key.
      */
     public void removeFromCache(final String cacheKey) {
-        ofNullable(cacheKey).ifPresent(cacheMap::remove);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,6 +78,6 @@ public final class CacheManager {
      * @param regex the regex key.
      */
     public void removeMatchingKeys(final String regex) {
-        cacheMap.keySet().removeIf(key -> key.matches(regex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

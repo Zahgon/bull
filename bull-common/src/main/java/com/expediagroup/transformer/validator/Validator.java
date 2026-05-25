@@ -16,12 +16,9 @@
 package com.expediagroup.transformer.validator;
 
 import static java.util.Objects.isNull;
-
 import java.util.List;
 import java.util.Set;
-
 import jakarta.validation.ConstraintViolation;
-
 import com.expediagroup.transformer.error.InvalidBeanException;
 
 /**
@@ -29,6 +26,7 @@ import com.expediagroup.transformer.error.InvalidBeanException;
  * It offers the possibility to validate a given Java Bean against a set of defined constraints.
  */
 public interface Validator {
+
     /**
      * Checks if an object is valid and returns the list of the constraints not met.
      * @param <K> the object class
@@ -61,9 +59,7 @@ public interface Validator {
      * @throws IllegalArgumentException if the object is {@code null}
      */
     static <T> void notNull(final T object) {
-        if (isNull(object)) {
-            throw new IllegalArgumentException();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,8 +71,6 @@ public interface Validator {
      * @throws IllegalArgumentException if the object is {@code null}
      */
     static <T> void notNull(final T object, final String message) {
-        if (isNull(object)) {
-            throw new IllegalArgumentException(message);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

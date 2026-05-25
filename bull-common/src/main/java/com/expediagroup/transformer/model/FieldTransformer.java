@@ -16,15 +16,11 @@
 package com.expediagroup.transformer.model;
 
 import static java.util.Objects.nonNull;
-
 import static lombok.AccessLevel.PRIVATE;
-
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
 import com.expediagroup.transformer.error.InvalidFunctionException;
-
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.ToString;
@@ -39,6 +35,7 @@ import lombok.ToString;
 @Getter
 @ToString
 public class FieldTransformer<T, K> {
+
     /**
      * The field name in the destination object.
      */
@@ -88,10 +85,6 @@ public class FieldTransformer<T, K> {
      * @throws InvalidFunctionException if the defined function cannot be applied to the given type
      */
     public final K getTransformedObject(final T objectToTransform) {
-        try {
-            return nonNull(transformerFunction) ? transformerFunction.apply(objectToTransform) : transformerSupplier.get();
-        } catch (final Exception e) {
-            throw new InvalidFunctionException("The transformer function defined for the field is not valid.", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

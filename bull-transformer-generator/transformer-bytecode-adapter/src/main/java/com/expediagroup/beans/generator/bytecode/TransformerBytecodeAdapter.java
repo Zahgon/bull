@@ -17,13 +17,11 @@ package com.expediagroup.beans.generator.bytecode;
 
 import java.io.IOException;
 import java.util.Map;
-
 import com.expediagroup.beans.generator.core.Transformer;
 import com.expediagroup.beans.generator.core.TransformerSpec;
 import com.expediagroup.beans.generator.core.error.TransformerGeneratorException;
 import com.itranswarp.compiler.JavaStringCompiler;
 import com.squareup.javapoet.JavaFile;
-
 import lombok.Builder;
 import lombok.extern.slf4j.Slf4j;
 
@@ -71,28 +69,7 @@ public final class TransformerBytecodeAdapter {
      */
     @SuppressWarnings("unchecked")
     public <A, B> Transformer<A, B> newTransformer(final Class<A> source, final Class<B> destination) {
-        JavaFile javaFile = JavaFile.builder(packageName, spec.build(source, destination)).build();
-        String transformerCode = javaFile.toString();
-        String className = qualifiedName(javaFile);
-        try {
-            log.info("Compiling and loading '{}'", className);
-            log.debug("\n{}", transformerCode);
-            Map<String, byte[]> results = compiler.compile(javaFile.typeSpec.name + ".java", transformerCode);
-            Class<Transformer<A, B>> transformerClass = (Class<Transformer<A, B>>) compiler.loadClass(className, results);
-            return transformerClass.getDeclaredConstructor().newInstance();
-        } catch (IOException e) {
-            throw new TransformerGeneratorException(
-                    "There was an error compiling '" + className + "'", e);
-        } catch (ClassNotFoundException e) {
-            throw new TransformerGeneratorException(
-                    "There was an error loading the compiled transformer '" + className + "'", e);
-        } catch (ReflectiveOperationException e) {
-            throw new TransformerGeneratorException(
-                    "There was an error instantiating the transformer '" + className + "': "
-                            + "check that the TransformerSpec used by this adapter "
-                            + "generates a public no-args constructor "
-                            + "and that it doesn't throw", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

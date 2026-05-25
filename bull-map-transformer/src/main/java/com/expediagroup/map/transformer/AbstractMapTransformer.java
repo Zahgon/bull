@@ -16,7 +16,6 @@
 package com.expediagroup.map.transformer;
 
 import java.util.Map;
-
 import com.expediagroup.beans.BeanUtils;
 import com.expediagroup.map.transformer.model.MapTransformerSettings;
 import com.expediagroup.transformer.AbstractTransformer;
@@ -27,6 +26,7 @@ import com.expediagroup.transformer.model.FieldTransformer;
  * Contains all method implementation that will be common to any {@link MapTransformer} implementation.
  */
 abstract class AbstractMapTransformer extends AbstractTransformer<MapTransformer, Object, MapTransformerSettings> implements MapTransformer {
+
     /**
      * The cache key prefix for the Transformer Functions.
      */
@@ -44,7 +44,7 @@ abstract class AbstractMapTransformer extends AbstractTransformer<MapTransformer
      */
     @Override
     public <T, K> Map<T, K> transform(final Map<T, K> sourceMap) {
-        return transform(sourceMap, new BeanUtils().getTransformer());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -52,21 +52,16 @@ abstract class AbstractMapTransformer extends AbstractTransformer<MapTransformer
      */
     @Override
     public <T, K, R, V> Map<R, V> transform(final Map<T, K> sourceMap, final Class<R> targetKeyType, final Class<V> targetElemType) {
-        return transform(sourceMap, new BeanUtils().getTransformer(), targetKeyType, targetElemType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    @SuppressWarnings({"unchecked", "rawtypes"})
+    @SuppressWarnings({ "unchecked", "rawtypes" })
     public MapTransformer withKeyTransformer(final FieldTransformer... keyFieldTransformer) {
-        final Map<Object, FieldTransformer> keyFieldsTransformers = settings.getKeyFieldsTransformers();
-        for (var transformer : keyFieldTransformer) {
-            transformer.getDestFieldName()
-                    .forEach(destFieldName -> keyFieldsTransformers.put(destFieldName, transformer));
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +69,6 @@ abstract class AbstractMapTransformer extends AbstractTransformer<MapTransformer
      */
     @Override
     public final void resetKeyTransformer() {
-        settings.getKeyFieldsTransformers().clear();
-        cacheManager.removeMatchingKeys(transformerFunctionRegex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,23 +16,22 @@
 package com.expediagroup.beans.conversion.processor.impl;
 
 import static java.lang.Boolean.TRUE;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
 /**
  * Provides all method for converting any primitive type to a {@link Byte}.
  */
 public final class ByteConversionProcessor implements ConversionProcessor<Byte> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, Byte> convertByte() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +39,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<byte[], Byte> convertByteArray() {
-        return val -> val[0];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +47,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<Short, Byte> convertShort() {
-        return Short::byteValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +55,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<Integer, Byte> convertInteger() {
-        return Integer::byteValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +63,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<Long, Byte> convertLong() {
-        return Long::byteValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +71,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<Float, Byte> convertFloat() {
-        return Float::byteValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +79,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<Double, Byte> convertDouble() {
-        return Double::byteValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +87,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<Character, Byte> convertCharacter() {
-        return val -> (byte) val.charValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +95,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<Boolean, Byte> convertBoolean() {
-        return val -> TRUE.equals(val) ? (byte) 1 : (byte) 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +103,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<String, Byte> convertString() {
-        return Byte::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +111,7 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<BigInteger, Byte> convertBigInteger() {
-        return Number::byteValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,6 +119,6 @@ public final class ByteConversionProcessor implements ConversionProcessor<Byte> 
      */
     @Override
     public Function<BigDecimal, Byte> convertBigDecimal() {
-        return Number::byteValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

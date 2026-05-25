@@ -18,7 +18,6 @@ package com.expediagroup.beans.populator;
 import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Map;
-
 import com.expediagroup.beans.transformer.BeanTransformer;
 import com.expediagroup.transformer.model.ItemType;
 import com.expediagroup.transformer.model.MapElemType;
@@ -42,8 +41,7 @@ class MapPopulator extends Populator<Map<?, ?>> {
      */
     @Override
     public Map<?, ?> getPopulatedObject(final Field field, final Map<?, ?> fieldValue) {
-        final MapType mapGenericType = reflectionUtils.getMapGenericType(field.getGenericType(), field.getDeclaringClass().getName(), field.getName());
-        return getPopulatedObject(fieldValue, mapGenericType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,9 +60,7 @@ class MapPopulator extends Populator<Map<?, ?>> {
         }
         Map<Object, Object> populatedObject = new HashMap<>(fieldValue.size());
         for (Map.Entry<?, ?> entry : fieldValue.entrySet()) {
-            populatedObject.put(
-                    getElemValue(keyType, keyIsPrimitive, entry.getKey()),
-                    getElemValue(elemType, elemIsPrimitive, entry.getValue()));
+            populatedObject.put(getElemValue(keyType, keyIsPrimitive, entry.getKey()), getElemValue(elemType, elemIsPrimitive, entry.getValue()));
         }
         return populatedObject;
     }

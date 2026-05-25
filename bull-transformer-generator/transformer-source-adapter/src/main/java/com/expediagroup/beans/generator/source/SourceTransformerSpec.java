@@ -16,15 +16,12 @@
 package com.expediagroup.beans.generator.source;
 
 import java.time.Clock;
-
 import javax.annotation.processing.Generated;
-
 import com.expediagroup.beans.generator.core.Transformer;
 import com.expediagroup.beans.generator.core.TransformerSpec;
 import com.squareup.javapoet.AnnotationSpec;
 import com.squareup.javapoet.CodeBlock;
 import com.squareup.javapoet.TypeSpec;
-
 import lombok.AllArgsConstructor;
 import lombok.NonNull;
 
@@ -34,6 +31,7 @@ import lombok.NonNull;
  */
 @AllArgsConstructor
 public class SourceTransformerSpec {
+
     /**
      * The transformer model to decorate for producing a source file.
      */
@@ -65,14 +63,7 @@ public class SourceTransformerSpec {
      * @see TransformerSpec#build(Class, Class)
      */
     public <A, B> TypeSpec build(final Class<A> source, final Class<B> destination) {
-        return spec.build(source, destination)
-                .toBuilder()
-                .addJavadoc(docFor(source, destination))
-                .addAnnotation(AnnotationSpec.builder(Generated.class)
-                        .addMember("value", getClass().getName())
-                        .addMember("date", clock.instant().toString())
-                        .build())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,8 +74,6 @@ public class SourceTransformerSpec {
      * @return a JavaDoc comment
      */
     private CodeBlock docFor(final Class<?> source, final Class<?> destination) {
-        return CodeBlock.of(
-                "A {@link $T} that can map an instance of {@code $T} to a new instance of {@code $T}.",
-                Transformer.class, source, destination);
+        return CodeBlock.of("A {@link $T} that can map an instance of {@code $T} to a new instance of {@code $T}.", Transformer.class, source, destination);
     }
 }

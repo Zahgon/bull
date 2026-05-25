@@ -17,17 +17,12 @@ package com.expediagroup.transformer.validator;
 
 import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
-
 import static jakarta.validation.Validation.buildDefaultValidatorFactory;
-
 import static org.apache.commons.lang3.StringUtils.SPACE;
-
 import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
-
 import jakarta.validation.ConstraintViolation;
-
 import com.expediagroup.transformer.cache.CacheManager;
 import com.expediagroup.transformer.cache.CacheManagerFactory;
 import com.expediagroup.transformer.constant.Punctuation;
@@ -38,6 +33,7 @@ import com.expediagroup.transformer.error.InvalidBeanException;
  * It offers the possibility to validate a given Java Bean against a set of defined constraints.
  */
 public class ValidatorImpl implements Validator {
+
     /**
      * CacheManager class {@link CacheManager}.
      */
@@ -55,7 +51,7 @@ public class ValidatorImpl implements Validator {
      */
     @Override
     public final <K> Set<ConstraintViolation<Object>> getConstraintViolations(final K k) {
-        return getValidator().validate(k);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,9 +59,7 @@ public class ValidatorImpl implements Validator {
      */
     @Override
     public final <K> List<String> getConstraintViolationsMessages(final K k) {
-        return getConstraintViolations(k).stream()
-                .map(getConstraintViolationMessage())
-                .collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,13 +67,7 @@ public class ValidatorImpl implements Validator {
      */
     @Override
     public final <K> void validate(final K k) {
-        final Set<ConstraintViolation<Object>> constraintViolations = getConstraintViolations(k);
-        if (!constraintViolations.isEmpty()) {
-            final String errors = constraintViolations.stream()
-                    .map(getConstraintViolationMessage())
-                    .collect(joining(Punctuation.SEMICOLON.getSymbol()));
-            throw new InvalidBeanException(errors);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,11 +75,7 @@ public class ValidatorImpl implements Validator {
      * @return the constant violation message
      */
     private Function<ConstraintViolation<Object>, String> getConstraintViolationMessage() {
-        return cv -> cv.getRootBeanClass().getName()
-                + Punctuation.DOT.getSymbol()
-                + cv.getPropertyPath()
-                + SPACE
-                + cv.getMessage();
+        return cv -> cv.getRootBeanClass().getName() + Punctuation.DOT.getSymbol() + cv.getPropertyPath() + SPACE + cv.getMessage();
     }
 
     /**
@@ -100,13 +84,12 @@ public class ValidatorImpl implements Validator {
      */
     private jakarta.validation.Validator getValidator() {
         var cacheKey = "BeanValidator";
-        return cacheManager.getFromCache(cacheKey, jakarta.validation.Validator.class)
-                .orElseGet(() -> {
-                    try (var validatorFactory = buildDefaultValidatorFactory()) {
-                        var validator = validatorFactory.getValidator();
-                        cacheManager.cacheObject(cacheKey, validator);
-                        return validator;
-                    }
-                });
+        return cacheManager.getFromCache(cacheKey, jakarta.validation.Validator.class).orElseGet(() -> {
+            try (var validatorFactory = buildDefaultValidatorFactory()) {
+                var validator = validatorFactory.getValidator();
+                cacheManager.cacheObject(cacheKey, validator);
+                return validator;
+            }
+        });
     }
 }

@@ -18,12 +18,10 @@ package com.expediagroup.beans.conversion.processor.impl;
 import static java.lang.Boolean.TRUE;
 import static java.lang.Character.getNumericValue;
 import static java.nio.ByteBuffer.wrap;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.BufferUnderflowException;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.error.TypeConversionException;
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
@@ -31,12 +29,13 @@ import com.expediagroup.beans.conversion.processor.ConversionProcessor;
  * Provides all method for converting any primitive type to a {@link Double}.
  */
 public final class DoubleConversionProcessor implements ConversionProcessor<Double> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, Double> convertByte() {
-        return Byte::doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,13 +43,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<byte[], Double> convertByteArray() {
-        return val -> {
-            try {
-                return wrap(val).getDouble();
-            } catch (BufferUnderflowException e) {
-                throw new TypeConversionException("Not enough byte to represents a Double. At least 8 bytes are required.");
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +51,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<Short, Double> convertShort() {
-        return Short::doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +59,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<Integer, Double> convertInteger() {
-        return Integer::doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +67,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<Long, Double> convertLong() {
-        return Long::doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +75,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<Float, Double> convertFloat() {
-        return Float::doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +83,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<Double, Double> convertDouble() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +91,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<Character, Double> convertCharacter() {
-        return val -> (double) getNumericValue(val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +99,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<Boolean, Double> convertBoolean() {
-        return val -> TRUE.equals(val) ? (double) 1 : (double) 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +107,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<String, Double> convertString() {
-        return Double::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +115,7 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<BigInteger, Double> convertBigInteger() {
-        return BigInteger::doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,6 +123,6 @@ public final class DoubleConversionProcessor implements ConversionProcessor<Doub
      */
     @Override
     public Function<BigDecimal, Double> convertBigDecimal() {
-        return BigDecimal::doubleValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
 package com.expediagroup.beans.transformer;
 
 import static com.expediagroup.transformer.validator.Validator.notNull;
-
 import com.expediagroup.beans.conversion.analyzer.ConversionAnalyzer;
 import com.expediagroup.transformer.AbstractTransformer;
 import com.expediagroup.transformer.model.TransformerSettings;
@@ -28,6 +27,7 @@ import com.expediagroup.transformer.validator.ValidatorImpl;
  * Contains all method implementation that will be common to any {@link BeanTransformer} implementation.
  */
 abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransformer, String, TransformerSettings<String>> implements BeanTransformer {
+
     /**
      * The cache key prefix for the Transformer Functions.
      */
@@ -55,8 +55,7 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public final BeanTransformer setDefaultValueForMissingField(final boolean useDefaultValue) {
-        settings.setSetDefaultValueForMissingField(useDefaultValue);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,8 +63,7 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public BeanTransformer setDefaultValueForMissingPrimitiveField(final boolean useDefaultValue) {
-        settings.setDefaultValueForMissingPrimitiveField(useDefaultValue);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,8 +71,7 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public final BeanTransformer setFlatFieldNameTransformation(final boolean useFlatTransformation) {
-        settings.setFlatFieldNameTransformation(useFlatTransformation);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,11 +79,7 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public BeanTransformer setValidationEnabled(final boolean validationEnabled) {
-        settings.setValidationEnabled(validationEnabled);
-        if (validationEnabled) {
-            validator = new ValidatorImpl();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,13 +87,7 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public BeanTransformer setPrimitiveTypeConversionEnabled(final boolean primitiveTypeConversionEnabled) {
-        settings.setPrimitiveTypeConversionEnabled(primitiveTypeConversionEnabled);
-        if (primitiveTypeConversionEnabled) {
-            conversionAnalyzer = new ConversionAnalyzer();
-        } else {
-            cacheManager.removeMatchingKeys(transformerFunctionRegex);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,8 +95,7 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public BeanTransformer setCustomBuilderTransformationEnabled(final boolean customBuilderTransformationEnabled) {
-        settings.setCustomBuilderTransformationEnabled(customBuilderTransformationEnabled);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -117,9 +103,7 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public final <T, K> K transform(final T sourceObj, final Class<? extends K> targetClass) {
-        notNull(sourceObj, "The object to copy cannot be null!");
-        notNull(targetClass, "The destination class cannot be null!");
-        return transform(sourceObj, targetClass, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -138,9 +122,7 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public final <T, K> void transform(final T sourceObj, final K targetObject) {
-        notNull(sourceObj, "The object to copy cannot be null!");
-        notNull(targetObject, "The destination object cannot be null!");
-        transform(sourceObj, targetObject, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,15 +130,12 @@ abstract class AbstractBeanTransformer extends AbstractTransformer<BeanTransform
      */
     @Override
     public BeanTransformer skipTransformationForField(final String... fieldName) {
-        for (String field : fieldName) {
-            settings.getFieldsToSkip().add(field);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void resetFieldsTransformationSkip() {
-        settings.getFieldsToSkip().clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

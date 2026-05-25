@@ -16,15 +16,12 @@
 package com.expediagroup.beans.generator.core;
 
 import static javax.lang.model.element.Modifier.PUBLIC;
-
 import java.lang.reflect.Method;
 import java.text.MessageFormat;
-
 import com.expediagroup.beans.generator.core.mapping.MappingCodeFactory;
 import com.squareup.javapoet.MethodSpec;
 import com.squareup.javapoet.ParameterizedTypeName;
 import com.squareup.javapoet.TypeSpec;
-
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -33,6 +30,7 @@ import lombok.RequiredArgsConstructor;
  */
 @RequiredArgsConstructor
 public class TransformerSpec {
+
     /**
      * A reusable reference to {@link Transformer#transform(Object)} method.
      */
@@ -54,13 +52,7 @@ public class TransformerSpec {
      * @return a transformer model
      */
     public <A, B> TypeSpec build(final Class<A> source, final Class<B> destination) {
-        return TypeSpec.classBuilder(nameWith(source, destination))
-                .addModifiers(PUBLIC)
-                .addSuperinterface(ParameterizedTypeName.get(Transformer.class, source, destination))
-                .addMethod(overrideTransform(source, destination)
-                        .addCode(codeFactory.of(source, destination).build())
-                        .build())
-                .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,10 +73,6 @@ public class TransformerSpec {
      * @return a method builder with overridden transform() declaration
      */
     private MethodSpec.Builder overrideTransform(final Class<?> source, final Class<?> destination) {
-        return MethodSpec.methodBuilder(TRANSFORM.getName())
-                .addAnnotation(Override.class)
-                .addModifiers(PUBLIC)
-                .addParameter(source, "source")
-                .returns(destination);
+        return MethodSpec.methodBuilder(TRANSFORM.getName()).addAnnotation(Override.class).addModifiers(PUBLIC).addParameter(source, "source").returns(destination);
     }
 }

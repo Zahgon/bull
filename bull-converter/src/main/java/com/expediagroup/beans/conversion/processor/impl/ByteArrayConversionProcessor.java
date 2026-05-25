@@ -16,23 +16,22 @@
 package com.expediagroup.beans.conversion.processor.impl;
 
 import static java.lang.Boolean.TRUE;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
 /**
  * Provides all method for converting any primitive type to a byte[].
  */
 public final class ByteArrayConversionProcessor implements ConversionProcessor<byte[]> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, byte[]> convertByte() {
-        return val -> new byte[] {val};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -40,7 +39,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<byte[], byte[]> convertByteArray() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -48,7 +47,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<Short, byte[]> convertShort() {
-        return val -> new byte[] {val.byteValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +55,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<Integer, byte[]> convertInteger() {
-        return val -> new byte[] {val.byteValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,7 +63,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<Long, byte[]> convertLong() {
-        return val -> new byte[] {val.byteValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -72,7 +71,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<Float, byte[]> convertFloat() {
-        return val -> new byte[] {val.byteValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -80,7 +79,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<Double, byte[]> convertDouble() {
-        return val -> new byte[] {val.byteValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +87,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<Character, byte[]> convertCharacter() {
-        return val -> new byte[] {(byte) val.charValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -96,7 +95,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<Boolean, byte[]> convertBoolean() {
-        return val -> new byte[] {TRUE.equals(val) ? (byte) 1 : (byte) 0};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -104,7 +103,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<String, byte[]> convertString() {
-        return String::getBytes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +111,7 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<BigInteger, byte[]> convertBigInteger() {
-        return val -> new byte[] {val.byteValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,6 +119,6 @@ public final class ByteArrayConversionProcessor implements ConversionProcessor<b
      */
     @Override
     public Function<BigDecimal, byte[]> convertBigDecimal() {
-        return val -> new byte[] {val.byteValue()};
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -18,12 +18,10 @@ package com.expediagroup.beans.conversion.processor.impl;
 import static java.lang.Boolean.TRUE;
 import static java.lang.Character.getNumericValue;
 import static java.nio.ByteBuffer.wrap;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.BufferUnderflowException;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.error.TypeConversionException;
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
@@ -31,12 +29,13 @@ import com.expediagroup.beans.conversion.processor.ConversionProcessor;
  * Provides all method for converting any primitive type to a {@link Short}.
  */
 public final class ShortConversionProcessor implements ConversionProcessor<Short> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, Short> convertByte() {
-        return Byte::shortValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -44,13 +43,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<byte[], Short> convertByteArray() {
-        return val -> {
-            try {
-                return wrap(val).getShort();
-            } catch (BufferUnderflowException e) {
-                throw new TypeConversionException("Not enough byte to represents a Short. At least 2 bytes are required.");
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +51,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<Short, Short> convertShort() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +59,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<Integer, Short> convertInteger() {
-        return Integer::shortValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,7 +67,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<Long, Short> convertLong() {
-        return Long::shortValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +75,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<Float, Short> convertFloat() {
-        return Float::shortValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +83,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<Double, Short> convertDouble() {
-        return Double::shortValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,7 +91,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<Character, Short> convertCharacter() {
-        return val -> (short) getNumericValue(val);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +99,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<Boolean, Short> convertBoolean() {
-        return val -> TRUE.equals(val) ? (short) 1 : (short) 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -114,7 +107,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<String, Short> convertString() {
-        return Short::valueOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -122,7 +115,7 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<BigInteger, Short> convertBigInteger() {
-        return Number::shortValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,6 +123,6 @@ public final class ShortConversionProcessor implements ConversionProcessor<Short
      */
     @Override
     public Function<BigDecimal, Short> convertBigDecimal() {
-        return Number::shortValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,7 +16,6 @@
 package com.expediagroup.transformer.base;
 
 import static java.lang.Boolean.FALSE;
-
 import static com.expediagroup.transformer.utils.ClassUtils.isBoolean;
 import static com.expediagroup.transformer.utils.ClassUtils.isByte;
 import static com.expediagroup.transformer.utils.ClassUtils.isChar;
@@ -25,7 +24,6 @@ import static com.expediagroup.transformer.utils.ClassUtils.isFloat;
 import static com.expediagroup.transformer.utils.ClassUtils.isInt;
 import static com.expediagroup.transformer.utils.ClassUtils.isLong;
 import static com.expediagroup.transformer.utils.ClassUtils.isShort;
-
 import lombok.experimental.UtilityClass;
 
 /**
@@ -33,26 +31,13 @@ import lombok.experimental.UtilityClass;
  */
 @UtilityClass
 public class Defaults {
+
     /**
      * Gets the default value of a primitive type.
      * @param type the class type
      * @return the default value of a primitive type.
      */
     public static Object defaultValue(final Class<?> type) {
-        Object res = null;
-        if (isBoolean(type)) {
-            res = FALSE;
-        } else if (isChar(type)) {
-            res = '\u0000';
-        } else if (isByte(type) || isInt(type) || isShort(type)) {
-            res = 0;
-        } else if (isLong(type)) {
-            res = 0L;
-        } else if (isFloat(type)) {
-            res = 0.0F;
-        } else if (isDouble(type)) {
-            res = 0.0D;
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

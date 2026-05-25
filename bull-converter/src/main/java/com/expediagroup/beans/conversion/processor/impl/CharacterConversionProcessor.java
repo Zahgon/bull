@@ -17,12 +17,10 @@ package com.expediagroup.beans.conversion.processor.impl;
 
 import static java.lang.Boolean.TRUE;
 import static java.nio.ByteBuffer.wrap;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.BufferUnderflowException;
 import java.util.function.Function;
-
 import com.expediagroup.beans.conversion.error.TypeConversionException;
 import com.expediagroup.beans.conversion.processor.ConversionProcessor;
 
@@ -30,12 +28,13 @@ import com.expediagroup.beans.conversion.processor.ConversionProcessor;
  * Provides all method for converting any primitive type to a {@link Character}.
  */
 public final class CharacterConversionProcessor implements ConversionProcessor<Character> {
+
     /**
      * {@inheritDoc}
      */
     @Override
     public Function<Byte, Character> convertByte() {
-        return val -> (char) val.byteValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -43,13 +42,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<byte[], Character> convertByteArray() {
-        return val -> {
-            try {
-                return wrap(val).getChar();
-            } catch (BufferUnderflowException e) {
-                throw new TypeConversionException("Not enough byte to represents a Char. At least 2 bytes are required.");
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,7 +50,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<Short, Character> convertShort() {
-        return val -> (char) val.shortValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -65,7 +58,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<Integer, Character> convertInteger() {
-        return val -> (char) val.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -73,7 +66,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<Long, Character> convertLong() {
-        return val -> (char) val.longValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -81,7 +74,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<Float, Character> convertFloat() {
-        return val -> (char) val.floatValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -89,7 +82,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<Double, Character> convertDouble() {
-        return val -> (char) val.doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,7 +90,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<Character, Character> convertCharacter() {
-        return val -> val;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -105,7 +98,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<Boolean, Character> convertBoolean() {
-        return val -> TRUE.equals(val) ? 'T' : 'F';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -113,7 +106,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<String, Character> convertString() {
-        return val -> val.charAt(0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,7 +114,7 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<BigInteger, Character> convertBigInteger() {
-        return val -> (char) val.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,6 +122,6 @@ public final class CharacterConversionProcessor implements ConversionProcessor<C
      */
     @Override
     public Function<BigDecimal, Character> convertBigDecimal() {
-        return val -> (char) val.doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

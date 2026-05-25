@@ -17,7 +17,6 @@ package com.expediagroup.beans.populator;
 
 import java.lang.reflect.Field;
 import java.util.Optional;
-
 import com.expediagroup.beans.BeanUtils;
 import com.expediagroup.beans.transformer.BeanTransformer;
 import com.expediagroup.transformer.utils.ClassUtils;
@@ -28,6 +27,7 @@ import com.expediagroup.transformer.utils.ReflectionUtils;
  * @param <O> the type of the object to get populated.
  */
 public abstract class Populator<O> {
+
     /**
      * Shared singleton — ReflectionUtils is stateless (all cache state lives in static fields),
      * so a single instance is safe to reuse across all Populator instances and threads.
@@ -82,7 +82,7 @@ public abstract class Populator<O> {
      * @return a populated list of elements
      */
     public final <K> O getPopulatedObject(final Class<K> targetClass, final String fieldName, final O fieldValue) {
-        return getPopulatedObject(reflectionUtils.getDeclaredField(fieldName, targetClass), fieldValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,7 +94,7 @@ public abstract class Populator<O> {
      * @return a copy of the source object into the destination object
      */
     public final <T, K> K transform(final T sourceObj, final Class<K> targetClass) {
-        return transform(sourceObj, targetClass, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -109,15 +109,6 @@ public abstract class Populator<O> {
      */
     @SuppressWarnings("unchecked")
     final <T, K> K transform(final T sourceObj, final Class<K> targetClass, final Class<?> nestedGenericClass) {
-        final K res;
-        if (classUtils.isPrimitiveOrSpecialType(sourceObj.getClass())) {
-            res = (K) sourceObj;
-        } else {
-            final Optional<Populator> optPopulator = PopulatorFactory.getPopulator(targetClass, sourceObj.getClass(), transformer);
-            res = (K) optPopulator
-                    .map(populator -> ((ICollectionPopulator<Object>) populator).getPopulatedObject(targetClass, targetClass, sourceObj, nestedGenericClass))
-                    .orElseGet(() -> transformer.transform(sourceObj, targetClass));
-        }
-        return res;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
